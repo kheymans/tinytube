@@ -1,0 +1,13 @@
+body.wallpaper-page {
+  width: min(560px, calc(100vw - 32px));
+  margin: 32px auto;
+  padding: 20px;
+}
+
+.preview.large {
+  height: 220px;
+}
+
+#status.error {
+  color: #ff8a8a;
+}

@@ -1,0 +1,179 @@
+/* Videos per row. Flatten YouTube's fixed rows so the CSS variable can reflow. */
+html[data-ytl-rows] ytd-rich-grid-renderer {
+  --ytd-rich-grid-items-per-row: var(--ytl-rows) !important;
+  --ytd-rich-grid-slim-items-per-row: var(--ytl-rows) !important;
+}
+
+html[data-ytl-rows] ytd-rich-grid-row,
+html[data-ytl-rows] #contents.ytd-rich-grid-row {
+  display: contents !important;
+}
+
+html[data-ytl-rows] ytd-rich-item-renderer {
+  margin-left: calc(var(--ytd-rich-grid-item-margin, 16px) / 2) !important;
+  margin-right: calc(var(--ytd-rich-grid-item-margin, 16px) / 2) !important;
+  max-width: none !important;
+}
+
+/* Shorts hiding. Keep shelves that are not Shorts (posts, news, live). */
+html[data-ytl-hide-shorts] ytd-rich-shelf-renderer[is-shorts],
+html[data-ytl-hide-shorts] ytd-rich-shelf-renderer[shelf-style="shorts"],
+html[data-ytl-hide-shorts] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html[data-ytl-hide-shorts] grid-shelf-view-model:has(a[href^="/shorts/"]),
+html[data-ytl-hide-shorts] ytd-rich-section-renderer:has(grid-shelf-view-model a[href^="/shorts/"]),
+html[data-ytl-hide-shorts] ytd-reel-shelf-renderer,
+html[data-ytl-hide-shorts] ytm-reel-shelf-renderer,
+html[data-ytl-hide-shorts] ytd-reel-item-renderer,
+html[data-ytl-hide-shorts] ytm-reel-item-renderer,
+html[data-ytl-hide-shorts] shorts-lockup-view-model,
+html[data-ytl-hide-shorts] ytm-shorts-lockup-view-model,
+html[data-ytl-hide-shorts] ytm-shorts-lockup-view-model-v2,
+html[data-ytl-hide-shorts] ytd-video-renderer:has(a#thumbnail[href^="/shorts/"]),
+html[data-ytl-hide-shorts] ytd-video-renderer:has(ytd-thumbnail a[href^="/shorts/"]),
+html[data-ytl-hide-shorts] ytd-grid-video-renderer:has(a#thumbnail[href^="/shorts/"]),
+html[data-ytl-hide-shorts] ytd-rich-item-renderer:has(a#thumbnail[href^="/shorts/"]),
+html[data-ytl-hide-shorts] ytd-rich-item-renderer:has(shorts-lockup-view-model),
+html[data-ytl-hide-shorts] ytd-rich-item-renderer:has(ytm-shorts-lockup-view-model-v2),
+html[data-ytl-hide-shorts] ytd-compact-video-renderer:has(a[href^="/shorts/"]),
+html[data-ytl-hide-shorts] ytd-notification-renderer:has(a[href^="/shorts/"]),
+html[data-ytl-hide-shorts] ytd-guide-entry-renderer:has(a[href="/shorts"]),
+html[data-ytl-hide-shorts] ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html[data-ytl-hide-shorts] ytd-mini-guide-entry-renderer:has(a[href="/shorts"]),
+html[data-ytl-hide-shorts] ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+html[data-ytl-hide-shorts] ytm-pivot-bar-item-renderer:has(a[href^="/shorts"]),
+html[data-ytl-hide-shorts] tp-yt-paper-tab:has(a[href$="/shorts"]),
+html[data-ytl-hide-shorts] yt-tab-shape:has(a[href$="/shorts"]),
+html[data-ytl-hide-shorts] yt-tab-shape[tab-title="Shorts"],
+html[data-ytl-hide-shorts] chip-view-model:has(chip-shape[aria-label="Shorts"]),
+html[data-ytl-hide-shorts] chip-shape[aria-label="Shorts"],
+html[data-ytl-hide-shorts] yt-chip-cloud-chip-renderer:has([aria-label="Shorts"]),
+html[data-ytl-hide-shorts] [is-shorts-grid] ytd-continuation-item-renderer {
+  display: none !important;
+}
+
+/* Theme tokens. YouTube now reads both --yt-spec-* and --yt-sys-color-baseline--*. */
+html[data-ytl-theme] {
+  --yt-spec-base-background: var(--ytl-bg) !important;
+  --yt-spec-raised-background: var(--ytl-surface) !important;
+  --yt-spec-menu-background: var(--ytl-surface) !important;
+  --yt-spec-general-background-a: var(--ytl-bg) !important;
+  --yt-spec-general-background-b: var(--ytl-surface) !important;
+  --yt-spec-general-background-c: var(--ytl-surface) !important;
+  --yt-spec-text-primary: var(--ytl-text) !important;
+  --yt-spec-text-secondary: var(--ytl-muted) !important;
+  --yt-spec-text-disabled: var(--ytl-muted) !important;
+  --yt-spec-icon-inactive: var(--ytl-muted) !important;
+  --yt-spec-icon-active-other: var(--ytl-text) !important;
+  --yt-spec-call-to-action: var(--ytl-accent) !important;
+  --yt-spec-suggested-action: var(--ytl-accent) !important;
+  --yt-spec-badge-chip-background: var(--ytl-surface) !important;
+  --yt-spec-brand-background-solid: var(--ytl-accent) !important;
+  --yt-spec-10-percent-layer: color-mix(in srgb, var(--ytl-text) 10%, transparent) !important;
+  --yt-sys-color-baseline--base-background: var(--ytl-bg) !important;
+  --yt-sys-color-baseline--raised-background: var(--ytl-surface) !important;
+  --yt-sys-color-baseline--menu-background: var(--ytl-surface) !important;
+  --yt-sys-color-baseline--surface-container: var(--ytl-surface) !important;
+  --yt-sys-color-baseline--text-primary: var(--ytl-text) !important;
+  --yt-sys-color-baseline--text-secondary: var(--ytl-muted) !important;
+  --yt-sys-color-baseline--text-disabled: var(--ytl-muted) !important;
+  --yt-sys-color-baseline--call-to-action: var(--ytl-accent) !important;
+  --ytd-searchbox-background: var(--ytl-surface) !important;
+  --ytd-searchbox-text-color: var(--ytl-text) !important;
+  background: var(--ytl-bg) !important;
+  color: var(--ytl-text) !important;
+}
+
+html[data-ytl-theme] body,
+html[data-ytl-theme] ytd-app,
+html[data-ytl-theme] #content.ytd-app,
+html[data-ytl-theme] ytd-page-manager,
+html[data-ytl-theme] #masthead-container,
+html[data-ytl-theme] ytd-masthead,
+html[data-ytl-theme] #guide-content,
+html[data-ytl-theme] tp-yt-app-drawer {
+  background: var(--ytl-bg) !important;
+  color: var(--ytl-text) !important;
+}
+
+html[data-ytl-theme] ytd-masthead,
+html[data-ytl-theme] #chips-wrapper,
+html[data-ytl-theme] ytd-feed-filter-chip-bar-renderer {
+  background: var(--ytl-surface) !important;
+}
+
+html[data-ytl-theme] :is(
+  .ytLockupMetadataViewModelTitle,
+  .ytLockupMetadataViewModelTitle *,
+  .ytAttributedStringHost,
+  #video-title,
+  #video-title-link,
+  ytd-guide-entry-renderer,
+  ytd-mini-guide-entry-renderer,
+  yt-tab-shape,
+  ytd-channel-name,
+  #channel-name,
+  #title h1,
+  yt-dynamic-text-view-model
+) {
+  color: var(--ytl-text) !important;
+}
+
+html[data-ytl-theme] :is(
+  .ytLockupMetadataViewModelMetadata,
+  .ytLockupMetadataViewModelMetadata *,
+  #metadata-line,
+  ytd-video-meta-block,
+  #channel-info,
+  .ytContentMetadataViewModelMetadata
+) {
+  color: var(--ytl-muted) !important;
+}
+
+/* Wallpaper sits in a fixed layer so YouTube page paints cannot cover it. */
+#ytl-wallpaper-layer {
+  display: none;
+}
+
+html[data-ytl-wallpaper] #ytl-wallpaper-layer {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--ytl-bg, #0f0f0f);
+  background-image:
+    linear-gradient(var(--ytl-wallpaper-dim), var(--ytl-wallpaper-dim)),
+    var(--ytl-wallpaper);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+html[data-ytl-wallpaper] body,
+html[data-ytl-wallpaper] ytd-app,
+html[data-ytl-wallpaper] #content.ytd-app,
+html[data-ytl-wallpaper] ytd-page-manager,
+html[data-ytl-wallpaper] #guide-content,
+html[data-ytl-wallpaper] tp-yt-app-drawer,
+html[data-ytl-wallpaper] ytd-browse,
+html[data-ytl-wallpaper] ytd-watch-flexy,
+html[data-ytl-wallpaper] #background.ytd-app,
+html[data-ytl-wallpaper] #primary,
+html[data-ytl-wallpaper] #columns,
+html[data-ytl-wallpaper] #page-manager {
+  background: transparent !important;
+}
+
+html[data-ytl-wallpaper] ytd-app {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-ytl-wallpaper] #masthead-container,
+html[data-ytl-wallpaper] ytd-masthead,
+html[data-ytl-wallpaper] #chips-wrapper,
+html[data-ytl-wallpaper] ytd-feed-filter-chip-bar-renderer,
+html[data-ytl-wallpaper] tp-yt-app-drawer #contentContainer {
+  background: color-mix(in srgb, var(--ytl-surface, #0f0f0f) 78%, transparent) !important;
+}
+

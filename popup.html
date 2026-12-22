@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tinytube</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Tinytube</h1>
+      <p>Grid, Shorts, colors, wallpaper</p>
+    </header>
+
+    <label class="row">
+      <span>Videos per row</span>
+      <strong id="rowsValue">5</strong>
+    </label>
+    <input id="rows" type="range" min="0" max="8" step="1" />
+    <p class="hint" id="rowsHint">0 leaves YouTube’s own column count.</p>
+
+    <label class="toggle">
+      <input id="hideShorts" type="checkbox" />
+      <span>Hide Shorts</span>
+    </label>
+
+    <label class="toggle">
+      <input id="theaterMode" type="checkbox" />
+      <span>Start videos in theater mode</span>
+    </label>
+
+    <fieldset>
+      <legend>Theme</legend>
+      <div class="themes" id="themes"></div>
+    </fieldset>
+
+    <fieldset id="customColors">
+      <legend>Custom colors</legend>
+      <label>Background <input id="bg" type="color" /></label>
+      <label>Surface <input id="surface" type="color" /></label>
+      <label>Text <input id="text" type="color" /></label>
+      <label>Muted <input id="muted" type="color" /></label>
+      <label>Accent <input id="accent" type="color" /></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Wallpaper</legend>
+      <button id="chooseWallpaper" type="button">Choose wallpaper</button>
+      <p class="hint">Opens a page that can keep the file dialog open.</p>
+      <div id="wallpaperPreview" class="preview" hidden></div>
+      <label class="row">
+        <span>Dim</span>
+        <strong id="dimValue">45%</strong>
+      </label>
+      <input id="wallpaperDim" type="range" min="0" max="80" step="1" />
+      <button id="clearWallpaper" type="button">Remove wallpaper</button>
+    </fieldset>
+
+    <script src="defaults.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

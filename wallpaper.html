@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tinytube wallpaper</title>
+    <link rel="stylesheet" href="popup.css" />
+    <link rel="stylesheet" href="wallpaper.css" />
+  </head>
+  <body class="wallpaper-page">
+    <header>
+      <h1>Tinytube wallpaper</h1>
+      <p>Pick an image. This page stays open while the file dialog is used.</p>
+    </header>
+
+    <label class="file">
+      Choose image
+      <input id="wallpaperFile" type="file" accept="image/*" />
+    </label>
+    <div id="wallpaperPreview" class="preview large" hidden></div>
+    <p class="hint" id="status">No wallpaper saved yet.</p>
+
+    <label class="row">
+      <span>Dim</span>
+      <strong id="dimValue">45%</strong>
+    </label>
+    <input id="wallpaperDim" type="range" min="0" max="80" step="1" />
+    <button id="clearWallpaper" type="button">Remove wallpaper</button>
+
+    <script src="defaults.js"></script>
+    <script src="wallpaper.js"></script>
+  </body>
+</html>
