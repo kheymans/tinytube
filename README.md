@@ -4,7 +4,9 @@ Chromium extension for YouTube. It changes how many videos sit in a row, hides S
 
 Works in Chrome, Edge, Brave, Opera, and Vivaldi.
 
-![Tinytube popup](docs/screenshot.png)
+<p>
+  <img src="docs/screenshot.png" alt="Tinytube popup" width="300">
+</p>
 
 ## Install
 
