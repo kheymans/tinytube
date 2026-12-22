@@ -4,6 +4,8 @@ Chromium extension for YouTube. It changes how many videos sit in a row, hides S
 
 Works in Chrome, Edge, Brave, Opera, and Vivaldi.
 
+![Tinytube popup](docs/screenshot.png)
+
 ## Install
 
 Browsers only allow one-click installs from their own stores. Tinytube installs from this GitHub release instead. You load the folder once; the browser keeps it.
